@@ -1,18 +1,20 @@
 
-import  AlertDialogSample  from "./components/partials/AlertDialogSample"
+import AlertDialogSample from "./components/partials/AlertDialogSample"
 import FaqSection from "./components/partials/FaqSection"
+import { TopMenu } from "./components/partials/TopMenu"
 
 export function App() {
   return (
 
-<div>
-  Home 
- <div>
- <FaqSection />
- <AlertDialogSample /> 
- </div>
- 
-</div>
+    <div>
+      <TopMenu />
+      <div>
+        <FaqSection />
+        <AlertDialogSample />
+
+      </div>
+
+    </div>
 
 
   )
