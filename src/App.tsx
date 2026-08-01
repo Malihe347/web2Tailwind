@@ -9,7 +9,7 @@ export function App() {
   Home 
  <div>
  <FaqSection />
- <AlertDialogSample />\
+ <AlertDialogSample /> 
  </div>
  
 </div>
