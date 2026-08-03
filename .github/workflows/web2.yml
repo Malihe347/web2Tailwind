@@ -1,0 +1,14 @@
+name: Web2 Workflows
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Welcome Message
+        run: echo "Hello Malihe! Your first GitHub Action is running successfully!"
