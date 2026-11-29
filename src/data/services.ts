@@ -11,7 +11,7 @@ export type HomeService = {
  * photographs live in `src/assets/portfolio` — see `src/data/portfolio.ts`.
  */
 export const siteImages = {
-  hero: "/images/hero-interior.jpg",
+  hero: "/images/hero-salon.jpg",
   bookingHero: "/images/hero-interior.jpg",
 }
 

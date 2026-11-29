@@ -29,7 +29,7 @@ export function Hero() {
         className="absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(52,44,39,0.55) 0%, rgba(52,44,39,0.34) 38%, rgba(52,44,39,0.08) 70%, rgba(52,44,39,0) 100%)",
+            "linear-gradient(90deg, rgba(52,44,39,0.70) 0%, rgba(52,44,39,0.48) 38%, rgba(52,44,39,0.14) 70%, rgba(52,44,39,0) 100%)",
         }}
       />
       <div
