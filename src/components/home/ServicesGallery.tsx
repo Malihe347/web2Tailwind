@@ -1,200 +1,155 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
-import { ArrowLeft, CalendarDays, ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
-import { Reveal } from "@/components/common/Reveal"
-import { SmartImage } from "@/components/common/SmartImage"
-import { homeServices } from "@/data/services"
-import { toPersianDigits } from "@/lib/persian"
+import { homeServices, siteImages } from "@/data/services"
 import { cn } from "@/lib/utils"
 
-export function ServicesGallery() {
-  const [activeService, setActiveService] = useState(0)
-  const [activeImage, setActiveImage] = useState(0)
+const galleryImages = [siteImages.gallery.featured, ...siteImages.gallery.thumbs]
 
-  const service = homeServices[activeService]
-  const image = service.images[activeImage]
+export function ServicesGallery() {
+  // 0 = the featured portrait, 1..4 = the four thumbnails below it.
+  const [activeImage, setActiveImage] = useState(0)
+  const [activeService, setActiveService] = useState(0)
+
+  const image = galleryImages[activeImage]
+  const dotIndex = Math.max(0, activeImage - 1)
+
+  const step = (direction: number) => {
+    setActiveImage((current) => (current + direction + galleryImages.length) % galleryImages.length)
+  }
 
   const selectService = (index: number) => {
     setActiveService(index)
-    setActiveImage(0)
-  }
-
-  const step = (direction: number) => {
-    setActiveImage((current) => (current + direction + service.images.length) % service.images.length)
+    setActiveImage(Math.min(index + 1, galleryImages.length - 1))
   }
 
   return (
-    <section id="services" className="scroll-mt-24 bg-cream py-20 sm:py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <Reveal className="max-w-2xl">
-          <p className="text-[10px] tracking-[0.45em] text-gold">خدمات ما</p>
-          <h2 className="mt-4 font-display text-[1.7rem] leading-[1.5] text-charcoal sm:text-4xl sm:leading-[1.4]">
-            هر خدمت، یک تجربهٔ اختصاصی
-          </h2>
-          <p className="mt-4 text-[13px] leading-8 text-brown/70 sm:text-sm">
-            از میکاپ نود و طبیعی تا شینیون عروس؛ هر خدمت در بلا با ابزار حرفه‌ای، متریال اصل و نگاهی هنرمندانه انجام
-            می‌شود.
-          </p>
-        </Reveal>
-
-        <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-14">
-          {/* Service list — right column in RTL */}
-          <Reveal className="order-2 lg:order-1">
-            <div className="rounded-[2rem] border border-line/70 bg-ivory/60 p-2.5 sm:p-3.5">
-              <ul className="flex flex-col gap-1.5">
-                {homeServices.map((item, index) => {
-                  const active = index === activeService
-                  return (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        onClick={() => selectService(index)}
-                        aria-pressed={active}
-                        className={cn(
-                          "group flex w-full items-center gap-3.5 rounded-[1.4rem] p-2.5 text-right transition-all duration-300 sm:gap-4 sm:p-3",
-                          active
-                            ? "bg-cream shadow-[0_20px_45px_-34px_rgba(73,55,45,0.9)] ring-1 ring-gold/25"
-                            : "hover:bg-cream/70"
-                        )}
-                      >
-                        <SmartImage
-                          src={item.thumb}
-                          alt={item.name}
-                          wrapperClassName="size-14 shrink-0 rounded-2xl sm:size-16"
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span className="flex items-center gap-2">
-                            <span className="text-[10px] text-taupe/80">{toPersianDigits(index + 1)}</span>
-                            <span className="block font-display text-[15px] text-charcoal sm:text-base">
-                              {item.name}
-                            </span>
-                          </span>
-                          <span className="mt-1 hidden text-[11px] leading-5 text-brown/60 sm:block">
-                            {item.summary}
-                          </span>
-                        </span>
-                        <span
-                          aria-hidden
-                          className={cn(
-                            "flex size-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
-                            active
-                              ? "border-gold bg-gold text-ivory"
-                              : "border-line text-brown/45 group-hover:border-gold/40 group-hover:text-gold"
-                          )}
-                        >
-                          <ArrowLeft className="size-4" />
-                        </span>
-                      </button>
-                    </li>
-                  )
-                })}
-              </ul>
-
-              <Link
-                to="/booking"
-                className="mt-1.5 flex items-center justify-center gap-2 rounded-[1.4rem] border border-dashed border-line px-4 py-3.5 text-[12px] text-brown/70 transition hover:border-gold/50 hover:text-gold"
-              >
-                <CalendarDays className="size-4" aria-hidden />
-                رزرو نوبت برای این خدمات
-              </Link>
-            </div>
-          </Reveal>
-
-          {/* Interactive gallery — left column in RTL */}
-          <Reveal delay={120} className="order-1 lg:order-2">
-            <div className="relative overflow-hidden rounded-[2rem] bg-beige sm:rounded-[2.4rem]">
-              <div className="relative aspect-[4/5] w-full sm:aspect-[5/5.2]">
+    <section id="services" className="scroll-mt-24 bg-cream pb-10 pt-8 lg:pb-[74px] lg:pt-[39px]">
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[52px]">
+        <div className="grid items-start gap-9 lg:grid-cols-[minmax(0,867fr)_minmax(0,455fr)] lg:gap-[15px]">
+          {/* Gallery — right column in the reference (first in RTL) */}
+          <div id="gallery" className="scroll-mt-28">
+            <div className="relative overflow-hidden rounded-[18px] bg-beige lg:rounded-[26px]">
+              <div className="relative aspect-[514/293] w-full">
                 <img
                   key={image.src}
                   src={image.src}
                   alt={image.alt}
                   className="gallery-fade editorial-image absolute inset-0 h-full w-full object-cover"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 />
-                <div
-                  aria-hidden
-                  className="absolute inset-x-0 bottom-0 h-2/5"
-                  style={{ backgroundImage: "linear-gradient(to top, rgba(57,49,44,0.72), transparent)" }}
-                />
 
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-6">
-                  <div className="text-ivory">
-                    <p className="text-[9px] tracking-[0.35em] text-champagne">
-                      {toPersianDigits(activeImage + 1)} / {toPersianDigits(service.images.length)}
-                    </p>
-                    <p className="mt-1.5 font-display text-base sm:text-lg">{service.name}</p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => step(-1)}
-                      aria-label="تصویر قبلی"
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/35 bg-charcoal/20 text-ivory backdrop-blur-sm transition hover:border-ivory/70 hover:bg-charcoal/35"
-                    >
-                      <ChevronRight className="size-4" aria-hidden />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => step(1)}
-                      aria-label="تصویر بعدی"
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/35 bg-charcoal/20 text-ivory backdrop-blur-sm transition hover:border-ivory/70 hover:bg-charcoal/35"
-                    >
-                      <ChevronLeft className="size-4" aria-hidden />
-                    </button>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => step(-1)}
+                  aria-label="تصویر قبلی"
+                  className="absolute left-[2.5%] top-[53.9%] flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#dcd9d4]/90 text-[#5c5a55] shadow-[0_6px_18px_-8px_rgba(60,50,44,0.55)] backdrop-blur-sm transition hover:bg-[#eae7e3] lg:size-[68px]"
+                >
+                  <ChevronLeft className="size-4 lg:size-5" aria-hidden />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => step(1)}
+                  aria-label="تصویر بعدی"
+                  className="absolute right-[2.5%] top-[53.9%] flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#dcd9d4]/90 text-[#5c5a55] shadow-[0_6px_18px_-8px_rgba(60,50,44,0.55)] backdrop-blur-sm transition hover:bg-[#eae7e3] lg:size-[68px]"
+                >
+                  <ChevronRight className="size-4 lg:size-5" aria-hidden />
+                </button>
               </div>
             </div>
 
-            <div className="mt-3.5 grid grid-cols-4 gap-2.5 sm:gap-3">
-              {service.images.map((thumb, index) => (
+            <div className="mt-2.5 grid grid-cols-4 gap-2 lg:mt-[13px] lg:gap-[13px]">
+              {siteImages.gallery.thumbs.map((thumb, index) => {
+                const active = activeImage === index + 1
+                return (
+                  <button
+                    key={thumb.src}
+                    type="button"
+                    onClick={() => setActiveImage(index + 1)}
+                    aria-label={`نمایش تصویر ${index + 1}`}
+                    aria-pressed={active}
+                    className={cn(
+                      "overflow-hidden rounded-[10px] transition-all duration-300 lg:rounded-[14px]",
+                      active ? "opacity-100 ring-1 ring-gold" : "opacity-80 hover:opacity-100"
+                    )}
+                  >
+                    <img
+                      src={thumb.src}
+                      alt=""
+                      className="editorial-image aspect-[122/80] h-full w-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="mt-3 flex items-center justify-center gap-2 lg:mt-[13px]">
+              {siteImages.gallery.thumbs.map((thumb, index) => (
                 <button
                   key={thumb.src}
                   type="button"
-                  onClick={() => setActiveImage(index)}
-                  aria-label={`نمایش تصویر ${toPersianDigits(index + 1)} ${service.name}`}
-                  aria-pressed={index === activeImage}
+                  onClick={() => setActiveImage(index + 1)}
+                  aria-label={`رفتن به تصویر ${index + 1}`}
                   className={cn(
-                    "relative overflow-hidden rounded-xl transition-all duration-300",
-                    index === activeImage
-                      ? "ring-2 ring-gold ring-offset-2 ring-offset-cream"
-                      : "opacity-65 hover:opacity-100"
+                    "h-[6px] rounded-full transition-all duration-300",
+                    index === dotIndex
+                      ? "w-5 bg-white shadow-[0_0_0_1px_rgba(74,67,64,0.12)]"
+                      : "w-[6px] bg-champagne"
                   )}
-                >
-                  <img
-                    src={thumb.src}
-                    alt=""
-                    className="editorial-image aspect-[4/3] h-full w-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </button>
+                />
               ))}
             </div>
+          </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2" aria-hidden>
-                {service.images.map((thumb, index) => (
-                  <span
-                    key={thumb.src}
+          {/* Service list — left column in the reference (second in RTL) */}
+          <ul className="flex flex-col">
+            {homeServices.map((service, index) => {
+              const active = activeService === index
+              return (
+                <li key={service.id}>
+                  <button
+                    type="button"
+                    onClick={() => selectService(index)}
+                    aria-pressed={active}
+                    dir="ltr"
                     className={cn(
-                      "h-1.5 rounded-full transition-all duration-300",
-                      index === activeImage ? "w-6 bg-gold" : "w-1.5 bg-line"
+                      "group flex w-full items-center gap-4 rounded-[16px] px-2 py-3 text-left transition-colors duration-300 lg:gap-[2.45vw] lg:px-3 lg:py-2",
+                      active ? "bg-ivory/70" : "hover:bg-ivory/45"
                     )}
-                  />
-                ))}
-              </div>
-              <Link
-                to={`/booking?service=${service.id}`}
-                className="inline-flex items-center gap-2 text-[12px] text-brown/70 transition hover:text-gold"
-              >
-                رزرو این خدمت
-                <ArrowLeft className="size-3.5" aria-hidden />
-              </Link>
-            </div>
-          </Reveal>
+                  >
+                    <span className="size-[64px] shrink-0 overflow-hidden rounded-full bg-beige lg:size-[8vw]">
+                      <img
+                        src={service.thumb}
+                        alt=""
+                        className="editorial-image h-full w-full object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+
+                    <span
+                      dir="rtl"
+                      className="min-w-0 flex-1 text-left font-display text-[17px] text-charcoal lg:text-[1.55vw]"
+                    >
+                      {service.name}
+                    </span>
+
+                    <ChevronRight
+                      className={cn(
+                        "size-4 shrink-0 transition-transform duration-300 lg:size-5",
+                        active ? "text-charcoal" : "text-charcoal/45 group-hover:translate-x-1"
+                      )}
+                      aria-hidden
+                    />
+                  </button>
+                </li>
+              )
+            })}
+
+          </ul>
         </div>
       </div>
     </section>

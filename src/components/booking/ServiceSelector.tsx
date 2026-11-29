@@ -23,17 +23,17 @@ export function ServiceSelector({ selected, onToggle, invalid }: ServiceSelector
               onClick={() => onToggle(service.id)}
               aria-pressed={active}
               className={cn(
-                "group flex items-center gap-3 rounded-2xl border p-2.5 text-right transition-all duration-300",
+                "group flex items-center gap-3 rounded-[12px] border p-2.5 text-right transition-all duration-300",
                 active
-                  ? "border-gold/60 bg-cream shadow-[0_18px_40px_-32px_rgba(73,55,45,0.9)]"
-                  : "border-line/80 bg-cream/40 hover:border-champagne/70 hover:bg-cream/70",
+                  ? "border-gold/60 bg-beige/50 shadow-[0_18px_40px_-32px_rgba(73,55,45,0.9)]"
+                  : "border-line/80 bg-white/40 hover:border-champagne/80 hover:bg-white/70",
                 invalid && !active && "border-destructive/40"
               )}
             >
               <SmartImage
                 src={service.thumb}
                 alt={service.name}
-                wrapperClassName="size-12 shrink-0 rounded-xl"
+                wrapperClassName="size-11 shrink-0 rounded-full"
               />
               <span className="min-w-0 flex-1">
                 <span className="block font-display text-[13px] text-charcoal">{service.name}</span>

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react"
-import { ArrowLeft, Loader2, Sparkles } from "lucide-react"
+import { ArrowLeft, Loader2 } from "lucide-react"
 
 import { JalaliDatePicker } from "@/components/booking/JalaliDatePicker"
 import { ServiceSelector } from "@/components/booking/ServiceSelector"
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
 type Errors = Record<string, string>
 
 const FIELD_CLASS =
-  "w-full rounded-2xl border border-line bg-cream/60 px-4 py-3.5 text-[13px] text-charcoal outline-none transition placeholder:text-brown/35 focus:border-champagne focus:bg-cream"
+  "w-full rounded-[12px] border border-line bg-white/55 px-4 py-3.5 text-[13px] text-charcoal outline-none transition placeholder:text-brown/35 focus:border-gold focus:bg-white"
 
 export function BookingForm({ preselectedService }: { preselectedService?: string }) {
   const [services, setServices] = useState<string[]>(() =>
@@ -156,14 +156,13 @@ export function BookingForm({ preselectedService }: { preselectedService?: strin
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[1.8rem] border border-line/70 bg-ivory p-4 shadow-[0_40px_90px_-55px_rgba(73,55,45,0.65)] sm:rounded-[2.2rem] sm:p-7 lg:p-9"
+      className="rounded-[20px] border border-white/60 bg-ivory p-4 shadow-[0_50px_110px_-60px_rgba(30,24,20,0.9)] sm:rounded-[26px] sm:p-7 lg:p-10"
     >
       <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-0">
         {/* Services — right column in RTL */}
         <section aria-labelledby="services-heading" className="lg:pl-9">
-          <header className="mb-4 flex items-center gap-2">
-            <Sparkles className="size-4 text-gold" aria-hidden />
-            <h2 id="services-heading" className="font-display text-lg text-charcoal">
+          <header className="mb-4">
+            <h2 id="services-heading" className="font-display text-[17px] text-charcoal">
               انتخاب خدمات
             </h2>
           </header>
@@ -342,7 +341,7 @@ export function BookingForm({ preselectedService }: { preselectedService?: strin
             <button
               type="submit"
               disabled={submitting}
-              className="group flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-4 text-[13px] text-ivory transition-all duration-300 hover:bg-taupe hover:shadow-[0_22px_40px_-22px_rgba(169,140,119,0.95)] disabled:cursor-wait disabled:opacity-70"
+              className="group flex w-full items-center justify-center gap-2 rounded-[12px] bg-gold px-6 py-4 text-[13px] text-ivory transition-all duration-300 hover:bg-[#b08f72] hover:shadow-[0_22px_40px_-24px_rgba(120,96,74,0.9)] disabled:cursor-wait disabled:opacity-70"
             >
               {submitting ? (
                 <>

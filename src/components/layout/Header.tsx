@@ -7,10 +7,35 @@ import { cn } from "@/lib/utils"
 const NAV_ITEMS = [
   { id: "home", label: "خانه" },
   { id: "services", label: "خدمات" },
-  { id: "about", label: "درباره ما" },
   { id: "gallery", label: "گالری" },
+  { id: "benefits", label: "مزایا" },
   { id: "contact", label: "تماس با ما" },
 ]
+
+function Wordmark({ tone = "light" }: { tone?: "light" | "dark" }) {
+  return (
+    <span className="flex flex-col leading-none">
+      <span
+        dir="ltr"
+        className={cn(
+          "font-latin text-[1.6rem] tracking-[0.22em] lg:text-[1.85rem]",
+          tone === "light" ? "text-ivory" : "text-charcoal"
+        )}
+      >
+        BELLA
+      </span>
+      <span
+        dir="ltr"
+        className={cn(
+          "mt-1.5 text-[8px] tracking-[0.42em] lg:text-[9px]",
+          tone === "light" ? "text-ivory/75" : "text-brown/60"
+        )}
+      >
+        BEAUTY SALON
+      </span>
+    </span>
+  )
+}
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -19,7 +44,7 @@ export function Header() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32)
+    const onScroll = () => setScrolled(window.scrollY > 40)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
@@ -53,37 +78,36 @@ export function Header() {
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
   }
 
+  const solid = scrolled || location.pathname !== "/"
+
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-          scrolled
-            ? "border-b border-line/70 bg-cream/85 text-charcoal shadow-[0_18px_40px_-38px_rgba(73,55,45,0.9)] backdrop-blur-xl"
+          "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
+          solid
+            ? "bg-cream/90 text-charcoal shadow-[0_1px_0_0_rgba(227,214,203,0.9)] backdrop-blur-md"
             : "bg-transparent text-ivory"
         )}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-24 lg:px-10">
-          <Link
-            to="/"
-            aria-label="سالن زیبایی بلا — صفحه اصلی"
-            className="flex shrink-0 flex-col leading-none"
-          >
-            <span dir="ltr" className="font-display text-[1.28rem] font-semibold tracking-[0.38em] lg:text-[1.4rem]">
-              BELLA
-            </span>
-            <span dir="ltr" className="mt-1.5 text-[8px] tracking-[0.36em] opacity-75 lg:text-[9px]">
-              BEAUTY SALON
-            </span>
+        <div
+          dir="ltr"
+          className="mx-auto grid h-[74px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8 lg:h-[120px] lg:px-[100px]"
+        >
+          <Link to="/" aria-label="سالن زیبایی بلا — صفحه اصلی" className="justify-self-start">
+            <Wordmark tone={solid ? "dark" : "light"} />
           </Link>
 
-          <nav aria-label="منوی اصلی" className="hidden items-center gap-8 lg:flex xl:gap-10">
+          <nav dir="rtl" aria-label="منوی اصلی" className="hidden items-center gap-9 lg:flex xl:gap-11">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => goToSection(item.id)}
-                className="group relative py-2 text-[13px] transition-opacity hover:opacity-100"
+                className={cn(
+                  "group relative py-2 text-[13px] transition-opacity",
+                  solid ? "text-brown/85 hover:text-charcoal" : "text-ivory/90 hover:text-ivory"
+                )}
               >
                 {item.label}
                 <span className="absolute inset-x-0 -bottom-0.5 h-px w-0 bg-current transition-all duration-300 group-hover:w-full" />
@@ -91,12 +115,17 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-end gap-2.5 justify-self-end">
             <Link
               to="/booking"
-              className="hidden items-center gap-2 rounded-full bg-gold px-6 py-3 text-[13px] text-ivory transition-all duration-300 hover:bg-taupe hover:shadow-[0_16px_30px_-18px_rgba(169,140,119,0.9)] sm:inline-flex"
+              className={cn(
+                "hidden items-center gap-2 rounded-[10px] px-5 py-3 text-[12.5px] transition-all duration-300 sm:inline-flex",
+                solid
+                  ? "bg-charcoal text-ivory hover:bg-brown"
+                  : "border border-ivory/45 bg-ivory/15 text-ivory backdrop-blur-sm hover:bg-ivory/25"
+              )}
             >
-              <CalendarDays className="size-4" aria-hidden />
+              <CalendarDays className="size-[15px]" aria-hidden />
               رزرو نوبت
             </Link>
 
@@ -106,8 +135,8 @@ export function Header() {
               aria-label="باز کردن منو"
               aria-expanded={menuOpen}
               className={cn(
-                "inline-flex size-11 items-center justify-center rounded-full border transition lg:hidden",
-                scrolled ? "border-line text-charcoal" : "border-ivory/35 text-ivory"
+                "inline-flex size-10 items-center justify-center rounded-[10px] border transition lg:hidden",
+                solid ? "border-line text-charcoal" : "border-ivory/40 text-ivory"
               )}
             >
               <Menu className="size-5" aria-hidden />
@@ -126,31 +155,24 @@ export function Header() {
           />
           <div className="animate-in slide-in-from-right-4 fade-in absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col bg-cream px-6 py-6 text-charcoal duration-300">
             <div className="flex items-center justify-between">
-              <span className="flex flex-col leading-none">
-                <span dir="ltr" className="font-display text-lg font-semibold tracking-[0.34em]">
-                  BELLA
-                </span>
-                <span dir="ltr" className="mt-1 text-[8px] tracking-[0.34em] text-brown/60">
-                  BEAUTY SALON
-                </span>
-              </span>
+              <Wordmark tone="dark" />
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="بستن منو"
-                className="inline-flex size-10 items-center justify-center rounded-full border border-line text-brown"
+                className="inline-flex size-10 items-center justify-center rounded-[10px] border border-line text-brown"
               >
                 <X className="size-4" aria-hidden />
               </button>
             </div>
 
-            <nav aria-label="منوی موبایل" className="mt-10 flex flex-col gap-1">
+            <nav aria-label="منوی موبایل" className="mt-10 flex flex-col">
               {NAV_ITEMS.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => goToSection(item.id)}
-                  className="rounded-2xl px-3 py-3.5 text-right font-display text-xl text-brown transition hover:bg-beige/60"
+                  className="border-b border-line/70 px-1 py-4 text-right font-display text-xl text-brown transition hover:text-gold"
                 >
                   {item.label}
                 </button>
@@ -160,16 +182,11 @@ export function Header() {
             <Link
               to="/booking"
               onClick={() => setMenuOpen(false)}
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-4 text-sm text-ivory"
+              className="mt-8 inline-flex items-center justify-center gap-2 rounded-[10px] bg-charcoal px-6 py-4 text-sm text-ivory"
             >
               <CalendarDays className="size-4" aria-hidden />
               رزرو نوبت
             </Link>
-
-            <div className="mt-auto space-y-1 pt-8 text-xs leading-6 text-brown/60">
-              <p dir="ltr" className="text-right">۰۲۱ ۲۲۱۱ ۲۳۴۵</p>
-              <p>شنبه تا پنجشنبه، ۱۰ تا ۲۰</p>
-            </div>
           </div>
         </div>
       )}

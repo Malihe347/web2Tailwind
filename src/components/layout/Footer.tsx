@@ -1,5 +1,4 @@
 import { useEffect, useState, type FormEvent } from "react"
-import { Link } from "react-router-dom"
 import { Mail, MapPin, Phone, Send, X } from "lucide-react"
 
 import { InstagramIcon, PinterestIcon, TikTokIcon, YouTubeIcon } from "@/components/common/SocialIcons"
@@ -73,73 +72,91 @@ export function Footer() {
   }
 
   return (
-    <footer id="contact" className="scroll-mt-24 border-t border-line/80 bg-cream">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.15fr_0.9fr_0.7fr_1.1fr] lg:gap-10">
+    <footer id="contact" className="relative scroll-mt-24 overflow-hidden bg-cream">
+      {/* Faint floral line ornament, as in the reference art direction. */}
+      <svg
+        aria-hidden
+        className="pointer-events-none absolute -bottom-10 left-[-40px] h-[320px] w-[320px] text-champagne/50"
+        viewBox="0 0 200 200"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.1"
+      >
+        <path d="M100 190c0-46 0-84 0-110" />
+        <path d="M100 96c-16-4-26-14-30-30 16 2 27 12 30 30Z" />
+        <path d="M100 96c16-4 26-14 30-30-16 2-27 12-30 30Z" />
+        <path d="M100 74c-12-6-18-18-18-34 14 6 20 18 18 34Z" />
+        <path d="M100 74c12-6 18-18 18-34-14 6-20 18-18 34Z" />
+        <path d="M100 60c0-14 6-24 16-30 2 14-4 25-16 30Z" />
+        <circle cx="100" cy="42" r="6" />
+      </svg>
+
+      <div className="relative mx-auto w-full max-w-[1440px] px-5 pb-12 pt-12 sm:px-8 lg:px-[52px] lg:pb-[54px] lg:pt-[52px]">
+        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_0.75fr_1.15fr] lg:gap-10">
+          {/* Brand */}
           <div>
-            <p dir="ltr" className="font-display text-xl font-semibold tracking-[0.34em] text-brown">
+            <p dir="ltr" className="font-latin text-[1.45rem] leading-none tracking-[0.24em] text-charcoal">
               BELLA
             </p>
-            <p dir="ltr" className="mt-1.5 text-[9px] tracking-[0.34em] text-brown/55">
+            <p dir="ltr" className="mt-1.5 text-[8.5px] tracking-[0.42em] text-brown/60">
               BEAUTY SALON
             </p>
-            <p className="mt-6 max-w-xs font-display text-lg leading-9 text-brown">با بلا، بدرخشید</p>
-            <p className="mt-3 max-w-xs text-[13px] leading-7 text-brown/65">
-              سالن زیبایی بلا، فضایی آرام برای تجربه‌ای حرفه‌ای از زیبایی؛ جایی که هر جزئیات برای شما طراحی شده است.
+            <p className="mt-5 max-w-[240px] font-display text-[15px] leading-8 text-brown/80">
+              زیبایی یک حس است؛ ما آن را برای شما می‌سازیم. ♡
             </p>
           </div>
 
+          {/* Contact */}
           <div>
-            <h3 className="font-display text-base text-brown">تماس با ما</h3>
-            <ul className="mt-5 space-y-4 text-[13px] leading-6 text-brown/70">
-              <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0 text-taupe" aria-hidden />
+            <h3 className="font-display text-[15px] text-charcoal">تماس با ما</h3>
+            <ul className="mt-4 space-y-3 text-[12.5px] leading-6 text-brown/75">
+              <li className="flex items-center gap-2.5">
+                <Phone className="size-[15px] shrink-0 text-brown/50" aria-hidden />
                 <a href="tel:+982122112345" dir="ltr" className="transition hover:text-gold">
                   {toPersianDigits("021-2211-2345")}
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 size-4 shrink-0 text-taupe" aria-hidden />
+              <li className="flex items-center gap-2.5">
+                <Mail className="size-[15px] shrink-0 text-brown/50" aria-hidden />
                 <a href="mailto:hello@bellasalon.ir" dir="ltr" className="transition hover:text-gold">
                   hello@bellasalon.ir
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-taupe" aria-hidden />
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-1 size-[15px] shrink-0 text-brown/50" aria-hidden />
                 <span>تهران، خیابان ولیعصر، نبش کوچه بهار، پلاک {toPersianDigits(12)}</span>
               </li>
-              <li className="text-[12px] text-brown/55">شنبه تا پنجشنبه، {toPersianDigits(10)} تا {toPersianDigits(20)}</li>
             </ul>
           </div>
 
+          {/* Social */}
           <div>
-            <h3 className="font-display text-base text-brown">ما را دنبال کنید</h3>
-            <ul className="mt-5 space-y-3 text-[13px] text-brown/70">
+            <h3 className="font-display text-[15px] text-charcoal">ما را دنبال کنید</h3>
+            <ul className="mt-4 flex items-center gap-2.5">
               {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
                     href={href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group inline-flex items-center gap-3 transition hover:text-gold"
+                    aria-label={label}
+                    className="inline-flex size-9 items-center justify-center rounded-full border border-line text-brown/70 transition hover:border-gold/60 hover:text-gold"
                   >
-                    <span className="inline-flex size-9 items-center justify-center rounded-full border border-line text-taupe transition group-hover:border-gold/50 group-hover:text-gold">
-                      <Icon className="size-4" />
-                    </span>
-                    {label}
+                    <Icon className="size-[15px]" />
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
+          {/* Newsletter */}
           <div>
-            <h3 className="font-display text-base text-brown">عضویت در خبرنامه</h3>
-            <p className="mt-3 text-[13px] leading-7 text-brown/65">
-              از جدیدترین خدمات و پیشنهادهای ویژه ما باخبر شوید.
+            <h3 className="font-display text-[15px] text-charcoal">خبرنامه</h3>
+            <p className="mt-3 text-[12.5px] leading-6 text-brown/70">
+              از جدیدترین خدمات و پیشنهادهای ویژه باخبر شوید.
             </p>
-            <form onSubmit={handleSubscribe} className="mt-5">
-              <div className="flex items-center gap-2 rounded-full border border-line bg-ivory/70 p-1.5 focus-within:border-champagne">
+            <form onSubmit={handleSubscribe} className="mt-4">
+              <div className="flex items-center gap-1.5 rounded-full border border-line bg-ivory/60 p-1.5 focus-within:border-champagne">
                 <label htmlFor="newsletter-email" className="sr-only">
                   ایمیل شما
                 </label>
@@ -154,15 +171,15 @@ export function Footer() {
                     if (newsletterState !== "idle") setNewsletterState("idle")
                   }}
                   placeholder="ایمیل شما"
-                  className="min-w-0 flex-1 bg-transparent px-3 py-2 text-right text-[13px] text-charcoal outline-none placeholder:text-brown/35"
+                  className="min-w-0 flex-1 bg-transparent px-3 py-1.5 text-[12.5px] text-charcoal outline-none placeholder:text-right placeholder:text-brown/40"
                 />
                 <button
                   type="submit"
                   disabled={newsletterState === "loading"}
                   aria-label="عضویت در خبرنامه"
-                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-gold text-ivory transition hover:bg-taupe disabled:opacity-60"
+                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-charcoal text-ivory transition hover:bg-brown disabled:opacity-60"
                 >
-                  <Send className="size-4 -scale-x-100" aria-hidden />
+                  <Send className="size-[14px] -scale-x-100" aria-hidden />
                 </button>
               </div>
               <p
@@ -170,8 +187,8 @@ export function Footer() {
                 aria-live="polite"
                 className={
                   newsletterState === "error"
-                    ? "mt-3 text-[12px] leading-6 text-destructive"
-                    : "mt-3 text-[12px] leading-6 text-taupe"
+                    ? "mt-2 text-[11px] leading-5 text-destructive"
+                    : "mt-2 text-[11px] leading-5 text-brown/60"
                 }
               >
                 {newsletterState === "loading" ? "در حال ثبت..." : newsletterMessage}
@@ -179,23 +196,26 @@ export function Footer() {
             </form>
           </div>
         </div>
+      </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line/70 pt-6 text-[11px] text-brown/55 sm:flex-row">
-          <p>
+      {/* Bottom bar */}
+      <div className="relative bg-champagne">
+        <div
+          dir="ltr"
+          className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-2 px-5 py-6 text-[11.5px] text-brown/75 sm:flex-row sm:px-8 lg:px-[52px] lg:py-8"
+        >
+          <p dir="rtl">
             © {toPersianDigits(todayJalali().jy)} سالن زیبایی بلا. تمامی حقوق محفوظ است.
           </p>
-          <div className="flex items-center gap-5">
-            <button type="button" onClick={() => setPolicy("terms")} className="transition hover:text-gold">
-              قوانین و مقررات
-            </button>
-            <span aria-hidden className="h-3 w-px bg-line" />
-            <button type="button" onClick={() => setPolicy("privacy")} className="transition hover:text-gold">
+          <div dir="rtl" className="flex items-center gap-4">
+            <button type="button" onClick={() => setPolicy("privacy")} className="transition hover:text-charcoal">
               حریم خصوصی
             </button>
+            <span aria-hidden className="h-3 w-px bg-brown/25" />
+            <button type="button" onClick={() => setPolicy("terms")} className="transition hover:text-charcoal">
+              قوانین و مقررات
+            </button>
           </div>
-          <Link to="/booking" className="transition hover:text-gold">
-            رزرو نوبت
-          </Link>
         </div>
       </div>
 
@@ -207,7 +227,7 @@ export function Footer() {
             onClick={() => setPolicy(null)}
             className="absolute inset-0 bg-charcoal/50 backdrop-blur-sm"
           />
-          <div className="animate-in fade-in zoom-in-95 relative max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-[1.75rem] bg-ivory p-7 shadow-[0_40px_90px_-50px_rgba(73,55,45,0.8)] duration-200">
+          <div className="animate-in fade-in zoom-in-95 relative max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-[18px] bg-ivory p-7 shadow-[0_40px_90px_-50px_rgba(73,55,45,0.8)] duration-200">
             <div className="flex items-start justify-between gap-4">
               <h3 id="policy-title" className="font-display text-xl text-brown">
                 {POLICIES[policy].title}

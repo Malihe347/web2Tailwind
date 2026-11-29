@@ -1,20 +1,17 @@
 import { useEffect } from "react"
 import { useLocation } from "react-router-dom"
-
-import { Footer } from "@/components/layout/Footer"
-import { Header } from "@/components/layout/Header"
-import { AboutSection } from "@/components/home/AboutSection"
-import { BenefitsBar } from "@/components/home/BenefitsBar"
-import { GallerySection } from "@/components/home/GallerySection"
-import { Hero } from "@/components/home/Hero"
-import { ServicesGallery } from "@/components/home/ServicesGallery"
-import { Reveal } from "@/components/common/Reveal"
 import { Flower2, Gem, Heart } from "lucide-react"
 
+import { BenefitsBar } from "@/components/home/BenefitsBar"
+import { Hero } from "@/components/home/Hero"
+import { ServicesGallery } from "@/components/home/ServicesGallery"
+import { Footer } from "@/components/layout/Footer"
+import { Header } from "@/components/layout/Header"
+
 const BENEFITS = [
-  { title: "کیفیت و ظرافت بی‌نظیر", description: "متریال اصل و ابزار حرفه‌ای", Icon: Gem },
-  { title: "محیطی آرامش‌بخش", description: "فضایی گرم و آرام برای شما", Icon: Flower2 },
-  { title: "متخصصان حرفه‌ای", description: "تیمی با سال‌ها تجربه", Icon: Heart },
+  { title: "کیفیت بی‌نظیر", Icon: Gem },
+  { title: "فضایی آرامش‌بخش", Icon: Flower2 },
+  { title: "متخصصان حرفه‌ای", Icon: Heart },
 ]
 
 export default function HomePage() {
@@ -42,13 +39,9 @@ export default function HomePage() {
       <main>
         <Hero />
         <ServicesGallery />
-        <AboutSection />
-        <GallerySection />
-        <section aria-label="مزیت‌های سالن بلا" className="bg-cream pb-20 sm:pb-24 lg:pb-28">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-            <Reveal>
-              <BenefitsBar items={BENEFITS} />
-            </Reveal>
+        <section id="benefits" aria-label="مزیت‌های سالن بلا" className="scroll-mt-24 bg-cream">
+          <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[52px]">
+            <BenefitsBar items={BENEFITS} />
           </div>
         </section>
       </main>

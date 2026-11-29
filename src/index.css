@@ -3,23 +3,30 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/vazirmatn";
 @import "@fontsource-variable/estedad";
+@import "@fontsource-variable/noto-naskh-arabic";
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/600.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-sans: 'Vazirmatn Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Estedad Variable', 'Vazirmatn Variable', ui-serif, Georgia, serif;
+    /* Persian editorial serif, used for headlines like the reference art direction. */
+    --font-display: 'Noto Naskh Arabic Variable', 'Estedad Variable', 'Vazirmatn Variable', ui-serif, Georgia, serif;
     --font-heading: var(--font-display);
+    /* Latin serif for the BELLA wordmark and Latin numerals. */
+    --font-latin: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
-    --color-cream: #f8f0e9;
-    --color-ivory: #fff9f4;
-    --color-beige: #ede0d5;
-    --color-champagne: #d8b99f;
-    --color-gold: #b58b62;
-    --color-taupe: #a98c77;
-    --color-brown: #49372d;
-    --color-charcoal: #39312c;
-    --color-line: #e6d7c8;
+    --color-cream: #f6ede6;
+    --color-ivory: #fdfaf7;
+    --color-beige: #eee0d6;
+    --color-champagne: #e5d3c5;
+    --color-gold: #c2a184;
+    --color-taupe: #b09a8b;
+    --color-brown: #5b514b;
+    --color-charcoal: #4a4340;
+    --color-line: #e3d6cb;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -62,37 +69,37 @@
 
 :root {
     --radius: 0.85rem;
-    --background: #f8f0e9;
-    --foreground: #39312c;
-    --card: #fff9f4;
-    --card-foreground: #39312c;
-    --popover: #fff9f4;
-    --popover-foreground: #39312c;
-    --primary: #a98c77;
-    --primary-foreground: #fff9f4;
-    --secondary: #ede0d5;
-    --secondary-foreground: #49372d;
-    --muted: #ede0d5;
-    --muted-foreground: #7c6a5c;
-    --accent: #d8b99f;
-    --accent-foreground: #39312c;
+    --background: #f6ede6;
+    --foreground: #4a4340;
+    --card: #fdfaf7;
+    --card-foreground: #4a4340;
+    --popover: #fdfaf7;
+    --popover-foreground: #4a4340;
+    --primary: #c2a184;
+    --primary-foreground: #fdfaf7;
+    --secondary: #eee0d6;
+    --secondary-foreground: #5b514b;
+    --muted: #eee0d6;
+    --muted-foreground: #7c7168;
+    --accent: #e5d3c5;
+    --accent-foreground: #4a4340;
     --destructive: #a4462f;
-    --border: #e6d7c8;
-    --input: #e6d7c8;
-    --ring: #b58b62;
-    --chart-1: #d8b99f;
-    --chart-2: #b58b62;
-    --chart-3: #a98c77;
-    --chart-4: #49372d;
-    --chart-5: #39312c;
-    --sidebar: #fff9f4;
-    --sidebar-foreground: #39312c;
-    --sidebar-primary: #a98c77;
-    --sidebar-primary-foreground: #fff9f4;
-    --sidebar-accent: #ede0d5;
-    --sidebar-accent-foreground: #49372d;
-    --sidebar-border: #e6d7c8;
-    --sidebar-ring: #b58b62;
+    --border: #e3d6cb;
+    --input: #e3d6cb;
+    --ring: #c2a184;
+    --chart-1: #e5d3c5;
+    --chart-2: #c2a184;
+    --chart-3: #b09a8b;
+    --chart-4: #5b514b;
+    --chart-5: #4a4340;
+    --sidebar: #fdfaf7;
+    --sidebar-foreground: #4a4340;
+    --sidebar-primary: #c2a184;
+    --sidebar-primary-foreground: #fdfaf7;
+    --sidebar-accent: #eee0d6;
+    --sidebar-accent-foreground: #5b514b;
+    --sidebar-border: #e3d6cb;
+    --sidebar-ring: #c2a184;
 }
 
 @layer base {
@@ -108,7 +115,6 @@
 
     body {
         @apply bg-cream text-charcoal antialiased;
-        font-feature-settings: "ss01";
         overflow-x: hidden;
     }
 
@@ -121,12 +127,12 @@
     }
 
     ::selection {
-        background: #d8b99f;
-        color: #39312c;
+        background: #e5d3c5;
+        color: #4a4340;
     }
 
     :focus-visible {
-        outline: 2px solid #b58b62;
+        outline: 2px solid #c2a184;
         outline-offset: 3px;
     }
 
@@ -154,26 +160,17 @@
         transform: none;
     }
 
-    /* Shared warm editorial grade so photos from different shoots feel related. */
+    /* Shared warm grade so every extracted photograph keeps the same temperature. */
     .editorial-image {
-        filter: saturate(0.94) contrast(1.03) brightness(1.01);
+        filter: saturate(0.97) contrast(1.02);
     }
 
     .gallery-fade {
         animation: gallery-fade 720ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hero-zoom {
-        animation: hero-zoom 18s ease-out both;
-    }
-
     .shimmer {
-        background-image: linear-gradient(
-            100deg,
-            #ede0d5 20%,
-            #f8f0e9 42%,
-            #ede0d5 64%
-        );
+        background-image: linear-gradient(100deg, #eee0d6 20%, #f6ede6 42%, #eee0d6 64%);
         background-size: 220% 100%;
         animation: shimmer 1.8s linear infinite;
     }
@@ -185,7 +182,7 @@
         top: 0;
         width: 100%;
         height: 40%;
-        background: #d8b99f;
+        background: #fdfaf7;
         animation: scroll-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
 }
@@ -193,20 +190,11 @@
 @keyframes gallery-fade {
     from {
         opacity: 0;
-        transform: scale(1.04);
+        transform: scale(1.03);
     }
     to {
         opacity: 1;
         transform: none;
-    }
-}
-
-@keyframes hero-zoom {
-    from {
-        transform: scale(1.12);
-    }
-    to {
-        transform: scale(1.02);
     }
 }
 
@@ -245,7 +233,6 @@
     }
 
     .gallery-fade,
-    .hero-zoom,
     .shimmer,
     .scroll-line::after {
         animation: none !important;
