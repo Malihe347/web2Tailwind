@@ -1,22 +1,15 @@
+import { Navigate, Route, Routes } from "react-router-dom"
 
-import AlertDialogSample from "./components/partials/AlertDialogSample"
-import FaqSection from "./components/partials/FaqSection"
-import { TopMenu } from "./components/partials/TopMenu"
+import HomePage from "@/pages/HomePage"
+import BookingPage from "@/pages/BookingPage"
 
 export function App() {
   return (
-
-    <div>
-      <TopMenu />
-      <div>
-        <FaqSection />
-        <AlertDialogSample />
-
-      </div>
-
-    </div>
-
-
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/booking" element={<BookingPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
 
