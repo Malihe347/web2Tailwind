@@ -1,5 +1,3 @@
-export type GalleryImage = { src: string; alt: string }
-
 export type HomeService = {
   id: string
   name: string
@@ -8,22 +6,13 @@ export type HomeService = {
 }
 
 /**
- * Every photograph below is cropped out of the supplied reference screenshots
- * (public/images), so the site uses the exact images from the art direction
- * rather than substitute stock photography.
+ * The hero photograph is cropped out of the supplied reference screenshot
+ * (public/images) so the site uses the exact art direction image. Portfolio
+ * photographs live in `src/assets/portfolio` — see `src/data/portfolio.ts`.
  */
 export const siteImages = {
   hero: "/images/hero-interior.jpg",
   bookingHero: "/images/hero-interior.jpg",
-  gallery: {
-    featured: { src: "/images/gallery-1.jpg", alt: "پرترهٔ مدل با موهای موج‌دار در سالن بلا" },
-    thumbs: [
-      { src: "/images/gallery-thumb-1.jpg", alt: "نمای نزدیک از استایل مو" },
-      { src: "/images/gallery-thumb-2.jpg", alt: "جزئیات آرایش و مو" },
-      { src: "/images/gallery-thumb-3.jpg", alt: "استایل موی مجلسی" },
-      { src: "/images/gallery-thumb-4.jpg", alt: "پرترهٔ زیبایی در نور گرم" },
-    ] as GalleryImage[],
-  },
 }
 
 export const homeServices: HomeService[] = [
@@ -34,7 +23,7 @@ export const homeServices: HomeService[] = [
     thumb: "/images/service-1.jpg",
   },
   {
-    id: "updo",
+    id: "hair",
     name: "استایل مو",
     summary: "براشینگ، شینیون و بافت",
     thumb: "/images/service-2.jpg",
