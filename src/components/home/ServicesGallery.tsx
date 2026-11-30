@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react"
 
+import { ImageLightbox } from "@/components/ImageLightbox"
 import { portfolioFor } from "@/data/portfolio"
 import { homeServices } from "@/data/services"
 import { cn } from "@/lib/utils"
@@ -12,6 +13,8 @@ export function ServicesGallery() {
   const [activeService, setActiveService] = useState(0)
   // Index inside the active service's own collection.
   const [activeImage, setActiveImage] = useState(0)
+  // Photograph opened in the enlarged, uncropped preview.
+  const [zoomed, setZoomed] = useState<{ src: string; alt: string } | null>(null)
 
   const service = homeServices[activeService]
   const images = portfolioFor(service.id)
@@ -39,14 +42,21 @@ export function ServicesGallery() {
             <div className="relative overflow-hidden rounded-[18px] bg-beige lg:rounded-[26px]">
               <div className="relative aspect-[514/293] w-full">
                 {image ? (
-                  <img
-                    key={image.src}
-                    src={image.src}
-                    alt={image.alt}
-                    className="gallery-fade editorial-image absolute inset-0 h-full w-full object-cover"
-                    loading="eager"
-                    decoding="async"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setZoomed({ src: image.src, alt: image.alt })}
+                    aria-label={`نمایش بزرگ تصویر ${image.title}`}
+                    className="absolute inset-0 block h-full w-full cursor-zoom-in"
+                  >
+                    <img
+                      key={image.src}
+                      src={image.src}
+                      alt={image.alt}
+                      className="gallery-fade editorial-image h-full w-full object-contain"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </button>
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-8 text-center">
                     <Sparkles className="size-5 text-gold" aria-hidden />
@@ -97,14 +107,14 @@ export function ServicesGallery() {
                         aria-label={thumb.title}
                         aria-pressed={active}
                         className={cn(
-                          "overflow-hidden rounded-[10px] transition-all duration-300 lg:rounded-[14px]",
+                          "overflow-hidden rounded-[10px] bg-beige transition-all duration-300 lg:rounded-[14px]",
                           active ? "opacity-100 ring-1 ring-gold" : "opacity-80 hover:opacity-100"
                         )}
                       >
                         <img
                           src={thumb.src}
                           alt=""
-                          className="editorial-image aspect-[122/80] h-full w-full object-cover"
+                          className="editorial-image aspect-[122/80] h-full w-full object-contain"
                           loading="lazy"
                           decoding="async"
                         />
@@ -180,6 +190,8 @@ export function ServicesGallery() {
           </ul>
         </div>
       </div>
+
+      {zoomed && <ImageLightbox src={zoomed.src} alt={zoomed.alt} onClose={() => setZoomed(null)} />}
     </section>
   )
 }
