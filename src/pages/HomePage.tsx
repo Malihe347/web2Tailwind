@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom"
 import { Flower2, Gem, Heart } from "lucide-react"
 
 import { BenefitsBar } from "@/components/home/BenefitsBar"
+import { CinematicScroll } from "@/components/home/CinematicScroll"
 import { Hero } from "@/components/home/Hero"
 import { ServicesGallery } from "@/components/home/ServicesGallery"
 import { Footer } from "@/components/layout/Footer"
@@ -39,6 +40,7 @@ export default function HomePage() {
       <main>
         <Hero />
         <ServicesGallery />
+        <CinematicScroll />
         <section id="benefits" aria-label="مزیت‌های سالن بلا" className="scroll-mt-24 bg-cream">
           <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[52px]">
             <BenefitsBar items={BENEFITS} />
