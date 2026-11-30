@@ -58,6 +58,7 @@ const STYLES: Record<string, StyleEntry[]> = {
     { slug: "party-makeup", title: "میکاپ مجلسی" },
     { slug: "natural-makeup", title: "میکاپ نچرال" },
     { slug: "glam-makeup", title: "میکاپ گلام" },
+    { slug: "nude-makeup", title: "میکاپ نود" },
   ],
   haircut: [
     { slug: "layered-cut", title: "کوتاهی لیر" },
