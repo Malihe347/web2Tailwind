@@ -17,7 +17,7 @@ export function Services() {
       className="relative isolate overflow-hidden bg-cream py-24 sm:py-28 lg:py-32"
     >
       <img
-        src="/images/leaves.webp"
+        src="/images/leaves.jpg"
         alt=""
         aria-hidden
         width={1100}

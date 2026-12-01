@@ -62,19 +62,19 @@ export const services: {
 
 export const gallery = [
   {
-    src: "/images/gallery-reception.webp",
+    src: "/images/gallery-reception.jpg",
     alt: "پذیرش کلینیک دندانپزشکی پیور اسمایل",
   },
   {
-    src: "/images/gallery-lounge.webp",
+    src: "/images/gallery-lounge.jpg",
     alt: "سالن انتظار آرام و روشن کلینیک",
   },
   {
-    src: "/images/gallery-treatment.webp",
-    alt: "اتاق درمان مجهز کلینیک دندانپزشکی",
+    src: "/images/gallery-treatment.jpg",
+    alt: "انتخاب رنگ دندان با راهنمای رنگ در کلینیک دندانپزشکی",
   },
   {
-    src: "/images/gallery-checkup.webp",
+    src: "/images/gallery-checkup.jpg",
     alt: "معاینه دقیق دندان‌ها توسط دندانپزشک",
   },
 ] as const

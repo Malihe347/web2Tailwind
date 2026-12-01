@@ -7,7 +7,7 @@ export function CtaBanner() {
     <section id="about" className="relative isolate overflow-hidden bg-ink text-white">
       <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_120%_at_15%_0%,#2f342e_0%,#1a1c1a_55%,#121412_100%)]" />
       <img
-        src="/images/leaves.webp"
+        src="/images/leaves.jpg"
         alt=""
         aria-hidden
         width={1100}
