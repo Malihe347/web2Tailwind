@@ -41,13 +41,11 @@ export function Header() {
         <div className="shell flex h-20 items-center justify-between gap-6 lg:h-24">
           <a href="#home" className="flex items-center gap-3" aria-label={clinic.fullName}>
             <ToothMark className="h-9 w-9 shrink-0 text-sand" />
-            <span className="flex flex-col">
-              <span className="font-display text-xl leading-none text-white sm:text-2xl">
-                {clinic.name}
-              </span>
-              <span className="mt-1 text-[10px] tracking-[0.24em] text-white/50">
-                کلینیک دندانپزشکی
-              </span>
+            <span
+              dir="ltr"
+              className="font-display text-2xl leading-none tracking-wide text-white sm:text-[1.7rem]"
+            >
+              Pure Smile
             </span>
           </a>
 
