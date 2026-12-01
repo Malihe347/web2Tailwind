@@ -9,10 +9,10 @@ export function Hero() {
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink"
     >
       <img
-        src="/images/hero.webp"
+        src="/images/hero.jpg"
         alt="اتاق درمان مدرن کلینیک دندانپزشکی پیور اسمایل"
-        width={1920}
-        height={1280}
+        width={736}
+        height={736}
         fetchPriority="high"
         decoding="async"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
