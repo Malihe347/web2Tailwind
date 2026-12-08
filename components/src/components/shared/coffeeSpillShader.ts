@@ -1,7 +1,9 @@
-// GLSL for the scroll-driven 3D coffee spill in the hero.
-// The liquid is a real signed-distance volume (spheres smoothly fused together),
-// ray-marched with a perspective camera, so it has genuine depth, normals and
-// lighting instead of being a flat overlay or a frame sequence.
+// GLSL for the scroll-driven 3D coffee spill.
+// The liquid is a real signed-distance volume (stretched spheres smoothly fused
+// together), ray-marched with a perspective camera, so it has genuine depth,
+// normals and lighting instead of being a flat overlay or a frame sequence.
+// Everything is positioned from the scroll position on the CPU side; the shader
+// itself is stateless, so the spill freezes and reverses exactly with scrolling.
 
 export const coffeeSpillVertex = /* glsl */ `#version 300 es
 in vec2 aPosition;
@@ -10,11 +12,11 @@ void main() {
 }
 `;
 
-export const coffeeSpillFragment = /* glsl */ `#version 300 es
+export const coffeeSpillFragment = (steps: number) => /* glsl */ `#version 300 es
 precision highp float;
 
-#define MAX_BALLS 40
-#define STEPS 44
+#define MAX_BALLS 64
+#define STEPS ${steps}
 
 uniform vec2  uRes;              // drawing buffer size in device pixels
 uniform vec2  uView;             // viewport size in CSS pixels
@@ -46,6 +48,10 @@ float vnoise(vec3 x) {
   return mix(a, b, f.z);
 }
 
+float fbm3(vec3 p) {
+  return 0.62 * vnoise(p) + 0.38 * vnoise(p * 2.07 + vec3(13.1, 7.7, 3.3));
+}
+
 float smin(float a, float b, float k) {
   float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
   return mix(b, a, h) - k * h * (1.0 - h);
@@ -60,8 +66,13 @@ float mapScene(vec3 p, out float cream, out float ice) {
     if (i >= uCount) break;
     vec4 b = uBalls[i];
     vec4 pr = uProps[i];
-    vec3 radii = vec3(b.w, b.w * pr.y, b.w);
     vec3 rel = p - b.xyz;
+    // Cheap box rejection: most of the volume is empty, so skipping the
+    // ellipsoid maths for distant parcels is what keeps this affordable.
+    float bx = b.w * 1.85 + 2.0;
+    float by = b.w * max(pr.y, 0.3) * 1.85 + 2.0;
+    if (abs(rel.x) > bx || abs(rel.z) > bx || abs(rel.y) > by) continue;
+    vec3 radii = vec3(b.w, b.w * pr.y, b.w);
     float k0 = length(rel / radii);
     float k1 = length(rel / (radii * radii));
     float di = k1 > 1e-5 ? k0 * (k0 - 1.0) / k1 : -b.w;
@@ -88,15 +99,16 @@ vec3 normalAt(vec3 p) {
 
 vec3 shade(vec3 p, vec3 n, vec3 rd, float cream, float ice) {
   vec3 v = -rd;
-  float swirl = vnoise(p * 0.045);
+  float swirl = fbm3(p * 0.022);
+  float marbled = smoothstep(0.34, 0.8, swirl);
 
-  vec3 coffee = vec3(0.30, 0.145, 0.070);
-  vec3 crema = vec3(0.46, 0.265, 0.130);
-  vec3 milk = vec3(0.78, 0.68, 0.55);
+  vec3 coffee = vec3(0.36, 0.185, 0.095);
+  vec3 crema = vec3(0.62, 0.395, 0.205);
+  vec3 milk = vec3(0.92, 0.85, 0.74);
 
-  vec3 albedo = mix(coffee, crema, smoothstep(0.25, 0.78, swirl) * 0.7);
-  albedo = mix(albedo, milk, clamp(cream, 0.0, 1.0) * smoothstep(0.32, 0.95, swirl) * 0.85);
-  albedo = mix(albedo, vec3(0.86, 0.92, 0.96), ice);
+  vec3 albedo = mix(coffee, crema, marbled * 0.7);
+  albedo = mix(albedo, milk, clamp(cream, 0.0, 1.0) * smoothstep(0.25, 0.85, swirl) * 0.95);
+  albedo = mix(albedo, vec3(0.88, 0.93, 0.97), ice);
 
   vec3 L1 = normalize(vec3(-0.55, -0.78, 0.62));
   vec3 L2 = normalize(vec3(0.82, 0.10, 0.42));
@@ -108,15 +120,15 @@ vec3 shade(vec3 p, vec3 n, vec3 rd, float cream, float ice) {
   float fres = pow(1.0 - ndv, 4.5);
   float nhl = max(dot(n, h1), 0.0);
 
-  float spec = pow(nhl, mix(90.0, 300.0, ice)) * mix(2.6, 5.0, ice)
-             + pow(nhl, 14.0) * 0.38;
+  float spec = pow(nhl, mix(90.0, 300.0, ice)) * mix(3.4, 2.2, ice)
+             + pow(nhl, 14.0) * 0.5;
   float spec2 = pow(max(dot(n, h2), 0.0), 40.0) * 0.6;
 
-  vec3 col = albedo * mix(0.34 + 0.92 * diff, 0.62 + 0.55 * diff, ice);
+  vec3 col = albedo * mix(0.62 + 0.8 * diff, 0.72 + 0.5 * diff, ice);
   col += vec3(1.0, 0.97, 0.92) * spec;
-  col += vec3(1.0, 0.86, 0.62) * spec2;
-  col += vec3(0.62, 0.26, 0.07) * fres * mix(0.45, 0.0, ice);
-  col += vec3(0.60, 0.78, 0.95) * fres * ice * 0.9;
+  col += vec3(1.0, 0.88, 0.66) * spec2;
+  col += vec3(0.88, 0.64, 0.40) * fres * mix(0.6, 0.0, ice);
+  col += vec3(0.74, 0.85, 0.96) * fres * ice * 0.4;
 
   return col;
 }
@@ -158,7 +170,7 @@ void main() {
       ice = ic;
       break;
     }
-    t += max(d * 0.8, 0.7);
+    t += max(d * 0.82, 0.7);
     if (t > tFar) break;
   }
 
